@@ -1,4 +1,27 @@
-# GitHub Repository Bootstrap
+# ProviderProof
+
+**Status: candidate — product readiness is deferred.**
+
+ProviderProof is a proposed service-provider verification and assignment-eligibility workspace. The intended scope is to validate provider credentials, documents, equipment, and capability evidence, then assess suitability for a specific assignment under service-specific rules and risk policies. Onboarding approval alone is not sufficient evidence of assignment eligibility.
+
+The repository is a prepared engineering foundation only. It does not currently implement provider verification, credential validation, document processing, eligibility decisions, or risk scoring. No production provider data, legal/credential registries, external integrations, acceptance fixtures, or validated policies are connected.
+
+## Product readiness boundary
+
+Product implementation remains deferred until the project has:
+- A named accountable owner and explicit maintenance commitment.
+- Direct evidence for a distinct buyer/user and validated assignment workflow.
+- An approved domain data/policy model and documented non-overlap with existing portfolio capabilities.
+- Data ownership and rights, sensitivity classification, privacy, tenant isolation, retention/deletion, authorization, audit, and regulated-use boundaries.
+- Representative source-grounded fixtures, measurable expected outputs, failure cases, reproducibility, and security tests.
+- Evidence that shared primitives or package/extension approaches are insufficient and that an independent deployment/versioning lifecycle is justified.
+- An approved distribution, compatibility, support, and naming strategy.
+
+The proposed shared dependencies are document intelligence, knowledge/memory, workflow orchestration, integration connectors, trust/audit/governance, AI evaluation/model operations, and workforce competency evidence. These are candidate integrations, not implemented or available dependencies in this repository.
+
+Do not use this repository to make real provider eligibility, compliance, safety, financial, or assignment decisions.
+
+---
 
 [GitHub Repository Bootstrap — repository template for AI agent pending-work recovery](https://mojtaba-arvin.github.io/github-repository-bootstrap/)
 

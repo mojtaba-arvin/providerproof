@@ -2,7 +2,7 @@
 
 **Status: candidate — product readiness is deferred.**
 
-ProviderProof is a proposed service-provider verification and assignment-eligibility workspace. The intended scope is to validate provider credentials, documents, equipment, and capability evidence, then assess suitability for a specific assignment under service-specific rules and risk policies. Onboarding approval alone is not sufficient evidence of assignment eligibility.
+ProviderProof is a proposed service-provider verification and assignment-eligibility workspace. The intended scope is to validate provider credentials, documents, equipment, and capability evidence, then assess suitability for a specific assignment under service-specific rules and risk policies. The current product hypothesis is that onboarding approval alone may not be sufficient evidence of assignment eligibility.
 
 The repository is a prepared engineering foundation only. It does not currently implement provider verification, credential validation, document processing, eligibility decisions, or risk scoring. No production provider data, legal/credential registries, external integrations, acceptance fixtures, or validated policies are connected.
 
@@ -21,7 +21,18 @@ The proposed shared dependencies are document intelligence, knowledge/memory, wo
 
 Do not use this repository to make real provider eligibility, compliance, safety, financial, or assignment decisions.
 
+## ProviderProof documentation
+
+- [ProviderProof product positioning](docs/providerproof-positioning.md)
+- [Product readiness gates](docs/PRODUCT-READINESS.md)
+- [Project Execution Specification (draft)](docs/EXECUTION-SPECIFICATION.md)
+
 ---
+
+## Inherited Bootstrap repository baseline
+
+The following sections document the GitHub Repository Bootstrap engineering and operating foundation inherited by this repository. Their commands, adoption and maintenance procedures, Pending Work design, and Gateway workflows are repository infrastructure—not ProviderProof product capabilities or evidence of product readiness.
+
 
 [GitHub Repository Bootstrap — repository template for AI agent pending-work recovery](https://mojtaba-arvin.github.io/github-repository-bootstrap/)
 
@@ -37,11 +48,11 @@ This repository is both the maintained implementation and the canonical GitHub t
 
 The design is ownership-aware: shared files can evolve, while project-owned files, owner-managed settings, and independently managed components remain outside the updater's write authority.
 
-## Why this exists
+## Why Bootstrap exists
 
 Templates are useful scaffolding, but copying files does not provide a safe update lifecycle. A broad synchronization script can overwrite project-specific decisions; a mandatory central service can make otherwise independent repositories operationally dependent on it. Bootstrap takes a different approach: versioned shared capabilities, explicit file ownership, conflict detection, reviewed changes, and destination-owned acceptance.
 
-## Engineering principles
+## Bootstrap engineering principles
 
 - **Independent repositories:** a destination remains buildable and maintainable without a live dependency on Bootstrap or Gateway.
 - **Explicit ownership:** only paths marked `bootstrap-managed` are eligible for shared updates.
@@ -51,7 +62,7 @@ Templates are useful scaffolding, but copying files does not provide a safe upda
 - **Verified outcomes:** the updater reads back the resulting PR head and checks the expected file content and modes.
 - **Repository-native agent recovery:** one machine-owned Issue stores a compact recovery index; one destination-owned workflow is the only writer; agents read the state and resume exact work rather than publishing competing snapshots.
 
-## Repository-native Agent coordination and recovery
+## Bootstrap agent coordination and recovery
 
 Agents can crash, lose context, or run concurrently. Bootstrap does not solve that by adding an Agent Manager, State Server, database, or external queue. The destination repository owns its own recovery state:
 
@@ -68,11 +79,11 @@ Agents can crash, lose context, or run concurrently. Bootstrap does not solve th
 
 This makes recovery independent of an individual agent's memory. A replacement agent can read the repository-owned index and continue from the recorded refs, while the repository retains the only write authority for the shared snapshot. The index is eventually consistent—not a transactional event ledger—and the design does not promise zero duplicate risk during the refresh gap. See [Pending Work Recovery and Auto-merge Lifecycle](docs/architecture/pending-work-recovery.md) for triggers, schema, permissions, consistency limits, and recovery rules.
 
-## Product scope
+## Bootstrap template scope
 
-See [project positioning and repository metadata](docs/project-positioning.md) for the product problem, intended audience, evidence-based category positioning, and recommended GitHub About metadata.
+See [Bootstrap project positioning and repository metadata](docs/project-positioning.md) for the product problem, intended audience, evidence-based category positioning, and recommended GitHub About metadata.
 
-The product is a **repository template with safe maintenance and repository-native agent recovery**, not a repository fleet manager or autonomous agent runtime.
+The Bootstrap product is a **repository template with safe maintenance and repository-native agent recovery**, not a repository fleet manager or autonomous agent runtime.
 
 - Each destination repository remains independent and does not need this repository or the Gateway at runtime.
 - Shared updates are limited to explicitly `bootstrap-managed` paths.
